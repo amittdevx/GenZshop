@@ -1,24 +1,45 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { AppSettingsProvider } from '@/context/AppSettingsContext';
+import { CartProvider } from '@/context/CartContext';
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <AppSettingsProvider>
+        <CartProvider>
+          <Stack>
+            <Stack.Screen
+              name="index"
+              options={{
+                headerShown: false,
+              }}
+            />
+            <Stack.Screen
+              name="otp"
+              options={{
+                title: 'Verify OTP',
+                headerStyle: {
+                  backgroundColor: '#2563eb',
+                },
+                headerTintColor: '#ffffff',
+              }}
+            />
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen
+              name="product/[id]"
+              options={{
+                title: 'Product Details',
+                headerStyle: {
+                  backgroundColor: '#2563eb',
+                },
+                headerTintColor: '#ffffff',
+              }}
+            />
+          </Stack>
+        </CartProvider>
+      </AppSettingsProvider>
+    </GestureHandlerRootView>
   );
 }
